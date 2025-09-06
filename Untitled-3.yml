@@ -1,0 +1,20 @@
+groups:
+- name: example
+  rules:
+  - alert: HighErrorRate
+    expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.05
+    for: 10m
+    labels:
+      severity: page
+    annotations:
+      summary: "Alta taxa de erro em {{ $labels.instance }}"
+      description: "Taxa de erro de 5% por mais de 10 minutos"
+
+  - alert: InstanceDown
+    expr: up == 0
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Instância {{ $labels.instance }} down"
+      description: "{{ $labels.instance }} está offline há mais de 5 minutos"

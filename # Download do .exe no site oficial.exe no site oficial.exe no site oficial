@@ -1,0 +1,5 @@
+# Download do .exe no site oficial
+# https://prometheus.io/download/
+
+# Executar no PowerShell
+.\prometheus.exe --config.file=prometheus.yml
